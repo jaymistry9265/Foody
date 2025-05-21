@@ -1,0 +1,241 @@
+body {
+    background-color: #f2f2f2;
+    font-family: "Poppins", sans-serif;
+}
+
+.home-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1% 8% 1% 8%;
+    position: relative;
+    z-index: 1;
+}
+
+.text-section {
+    max-width: 550px;
+}
+
+.text-section h1 {
+    font-size: 55px;
+    font-weight: 500;
+    margin: 0;
+    color: black;
+    line-height: 1.2;
+}
+
+.text-section .highlight {
+    color: #fa6018;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+}
+
+.text-section p {
+    font-size: 20px;
+    color: #444;
+    margin: 15px 0;
+    line-height: 1.6;
+    font-family: "Poppins", sans-serif;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.order-btn, .explore-btn {
+    background-color: #fa6018;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.explore-btn {
+    background-color: #fff;
+    color: #fa6018;
+    border: 2px solid #fa6018;
+}
+
+.order-btn:hover, .explore-btn:hover {
+    transform: scale(1.08);
+}
+
+.image {
+    height: 500px;
+    width: 500px;
+    position: relative;
+    right: 0;
+}
+
+.popular-title {
+    padding: 0 8%;
+    font-size: 24px;
+    font-weight: 600;
+    font-family: "Poppins", sans-serif;
+}
+
+.populer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    justify-items: center;
+    padding: 1% 8% 4% 8%;
+}
+
+.populer-image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.populer-image:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .home-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 2% 5%;
+    }
+
+    .text-section h1 {
+        font-size: 45px;
+    }
+
+    .text-section p {
+        font-size: 18px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .image {
+        height: 400px;
+        width: 400px;
+        margin-top: 20px;
+    }
+
+    .populer-container {
+        padding: 2% 5%;
+    }
+
+    .populer-image {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .home-container {
+        flex-direction: column-reverse; /* Move image to the top */
+        align-items: center;
+        padding: 3% 5%;
+    }
+
+    .text-section h1 {
+        font-size: 36px;
+        text-align: center;
+    }
+
+    .text-section p {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+                text-decoration: none;
+    }
+
+    .order-btn, .explore-btn {
+        padding: 12px 24px;
+        font-size: 18px;
+        
+    }
+
+    .image {
+        height: 350px;
+        width: 350px;
+    }
+
+    .populer-title {
+        padding: 0 5%;
+        font-size: 22px;
+    }
+
+    .populer-container {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 15px;
+    }
+
+    .populer-image {
+        width: 130px;
+        height: 130px;
+    }
+}
+
+@media (max-width: 500px) {
+    .home-container {
+        padding: 4% 3%;
+        flex-direction: column-reverse; /* Move image to the top */
+    }
+
+    .text-section h1 {
+        font-size: 30px;
+        text-align: center;
+    }
+
+    .text-section p {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .order-btn, .explore-btn {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+
+    .image {
+        height: 300px;
+        width: 300px;
+        margin-top: 20px;
+    }
+
+    .populer-title {
+        padding: 0 3%;
+        font-size: 20px;
+    }
+
+    .populer-container {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 12px;
+    }
+
+    .populer-image {
+        width: 110px;
+        height: 110px;
+    }
+}

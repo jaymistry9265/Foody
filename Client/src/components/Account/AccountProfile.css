@@ -1,0 +1,130 @@
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px 30px;
+    width: 100%;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #222;
+    background: linear-gradient(to bottom right, #fff, #fef9f5);
+    border-radius: 16px;
+  }
+  
+  .profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+  }
+  
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fa6018;
+    background: #fff;
+  }
+  
+  .user-info {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .user-info h3 {
+    font-size: 24px;
+    margin: 0;
+    color: #222;
+    font-weight: 600;
+  }
+  
+  .profile-role {
+    font-size: 14px;
+    color: #fa6018;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  
+  .edit-avatar-btn {
+    background: #fff;
+    border: 1px solid #fa6018;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #fa6018;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+  }
+  
+  .edit-avatar-btn:hover {
+    background-color: #fa6018;
+    color: white;
+  }
+  
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  
+  .profile-item {
+    background: linear-gradient(to top left, #fff, #fff9f4);
+    border: 1px solid #fa601820;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-direction: row;
+    transition: background 0.3s;
+  }
+  
+  .profile-item:hover {
+    background: linear-gradient(to top left, #fff6ef, #fff);
+  }
+  
+  .item-info {
+    flex: 1;
+  }
+  
+  .profile-item label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 6px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .profile-item p {
+    font-size: 16px;
+    color: #222;
+    margin: 0;
+  }
+  
+  .edit-btn {
+    background: transparent;
+    border: none;
+    color: #fa6018;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.3s;
+  }
+  
+  .edit-btn:hover {
+    background-color: #fa601810;
+    color: #d04c10;
+  }
+  

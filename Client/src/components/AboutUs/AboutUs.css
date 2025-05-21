@@ -1,0 +1,324 @@
+/* About Page Wrapper */
+.about-wrapper {
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #fffefc, #fff3e0);
+    font-family: 'Poppins', sans-serif;
+    color: #2c3e50;
+    margin: 0 120px;
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  /* Fade In Keyframe */
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Slide Down for Heading */
+  @keyframes slideInDown {
+    0% {
+      transform: translateY(-40px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  .about-wrapper h1 {
+    font-size: 3.5rem;
+    text-align: center;
+    color: #e67e22;
+    margin-bottom: 2rem;
+    font-weight: 800;
+    animation: slideInDown 0.8s ease-in-out;
+  }
+  
+  .about-wrapper h2 {
+    font-size: 2.4rem;
+    color: #d35400;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    border-left: 6px solid #e67e22;
+    padding-left: 1.2rem;
+    font-weight: 700;
+    animation: fadeIn 1.2s ease-in-out;
+  }
+  
+  .about-wrapper p,
+  .about-wrapper li {
+    font-size: 1.2rem;
+    line-height: 1.8;
+  }
+  
+  .about-wrapper section {
+    margin-bottom: 4rem;
+    animation: fadeIn 1.2s ease-in-out;
+  }
+  
+  .about-wrapper .mission {
+    font-style: italic;
+    font-weight: 600;
+    color: #7f8c8d;
+    background-color: #f9e9d0;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    animation: fadeIn 1.3s ease-in-out;
+  }
+  
+  /* Cuisine List */
+  .cuisine-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    animation: fadeIn 1.3s ease-in-out;
+  }
+  
+  .cuisine-list li {
+    background: #ffedd5;
+    padding: 0.7rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .cuisine-list li:hover {
+    background-color: #ffe0b2;
+    transform: scale(1.05);
+  }
+  
+  /* Dish Cards */
+  .dish-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+    animation: fadeIn 1.4s ease-in-out;
+  }
+  
+  .dish-card {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+  }
+  
+  .dish-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .dish-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+  }
+  
+  /* Image Grids */
+  .ambience-images,
+  .gallery-images,
+  .chef-cards,
+  .testimonial-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    justify-content: center;
+    animation: fadeIn 1.4s ease-in-out;
+  }
+  
+  .ambience-images img,
+  .gallery-images img,
+  .chef-card img,
+  .testimonial-card img {
+    width: 240px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* Chefs */
+  .chef-card {
+    text-align: center;
+    background: #fff;
+    padding: 1rem;
+    border-radius: 16px;
+    width: 220px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  
+  .chef-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .chef-card h4 {
+    margin: 0.7rem 0 0.3rem;
+    font-size: 1.2rem;
+    color: #d35400;
+  }
+  
+  .chef-card p {
+    font-size: 0.95rem;
+    color: #777;
+  }
+  
+  /* Testimonials */
+  .testimonial-card {
+    background: #fff8ec;
+    padding: 1.5rem;
+    border-radius: 20px;
+    width: 300px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    animation: fadeIn 1.6s ease-in-out;
+  }
+  
+  .testimonial-card p {
+    font-style: italic;
+    margin: 1rem 0;
+    font-size: 1.1rem;
+  }
+  
+  .testimonial-card h5 {
+    font-weight: 600;
+    color: #555;
+  }
+  
+  /* Stats */
+  .stats {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+    animation: fadeIn 1.7s ease-in-out;
+  }
+  
+  .stats div {
+    background: #ffe0b2;
+    padding: 1.5rem;
+    border-radius: 16px;
+    width: 180px;
+    text-align: center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07);
+  }
+  
+  .stats h3 {
+    font-size: 2.4rem;
+    color: #e67e22;
+    margin-bottom: 0.4rem;
+  }
+  
+  .stats p {
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  
+  /* Location Embed */
+  .location-section iframe {
+    width: 100%;
+    height: 350px;
+    border: none;
+    border-radius: 16px;
+    margin-top: 1rem;
+    animation: fadeIn 1.8s ease-in-out;
+  }
+  
+  /* Reservations */
+  .reservation-section p {
+    font-size: 1.4rem;
+    text-align: center;
+    background: #ffe0b2;
+    padding: 1.5rem;
+    border-radius: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+    animation: fadeIn 1.9s ease-in-out;
+  }
+  
+  /* Team */
+  .team-section ul {
+    padding-left: 1.2rem;
+  }
+  
+  .team-section li {
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .stats {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .dish-grid,
+    .chef-cards,
+    .ambience-images,
+    .gallery-images,
+    .testimonial-cards {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .dish-card,
+    .chef-card,
+    .testimonial-card,
+    .stats div {
+      width: 90%;
+      max-width: 320px;
+    }
+  
+    .cuisine-list {
+      justify-content: center;
+    }
+  }
+  
+
+    /* Responsive */
+  @media (max-width: 560px) {
+.about-wrapper{
+  margin: 0px;
+}
+
+    .stats {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .dish-grid,
+    .chef-cards,
+    .ambience-images,
+    .gallery-images,
+    .testimonial-cards {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .dish-card,
+    .chef-card,
+    .testimonial-card,
+    .stats div {
+      width: 90%;
+      max-width: 320px;
+    }
+  
+    .cuisine-list {
+      justify-content: center;
+    }
+  }

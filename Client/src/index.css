@@ -1,0 +1,34 @@
+
+
+
+@font-face {
+  font-family: 'Gilroy-Medium';
+  src: url('./Fonts/Gilroy-Medium.ttf');
+
+}
+
+/* Prevent horizontal overflow globally */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  scroll-behavior: auto !important;
+  font-family: "Gilroy-Medium";
+  scrollbar-width: none;
+}
+
+/* Optional: ensure main app doesn't overflow */
+#root {
+  max-width: 100vw;
+  /* overflow: hidden; */
+}
+
+
+::-webkit-scrollbar {
+  width: 0px;  /* Set scrollbar width to zero */
+  height: 0px; /* For horizontal scrollbar (optional) */
+}
+
+a{
+  text-decoration: none;
+}

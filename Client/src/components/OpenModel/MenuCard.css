@@ -1,0 +1,211 @@
+.menu-card {
+  background: #fff;
+  border: 2px solid #f0f0f0;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 1rem;
+  position: relative;
+}
+
+.menu-card:hover {
+  border-color: #ddd;
+}
+
+.menu-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.menu-details {
+  text-align: left;
+  padding: 0 0.5rem;
+  flex-grow: 1;
+}
+
+.menu-details h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  /* color: #222; */
+  color: #ff6600;
+}
+
+.menu-details p {
+  margin: 0.3rem 0;
+  color: #666;
+}
+
+.rating {
+  display: flex;
+  gap: 90px;
+}
+
+.menu-details .description {
+  font-size: 0.9rem;
+  color: #777;
+  margin: 0.5rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2em;
+  height: 2.4em; /* 1.2 * 2 lines */
+}
+
+.menu-details .description::after {
+  content: " ⬅︎ DEBUG";
+  color: red;
+}
+
+.menu-details .description.expanded {
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.category-tag {
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 0.3rem;
+}
+
+.tag {
+  /* position: absolute; */
+  top: 10px;
+  left: 11px;
+  /* padding: 0.1rem 0.3rem; */
+  border-radius: 20px;
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.food-type-icon {
+  height: 25px;
+  width: 25px;
+  /* border-radius: 5px; */
+}
+
+.veg {
+  /* background-color: #c7fac7; */
+  color: #2e8b57;
+}
+
+.non-veg {
+  background-color: #ffe6e6;
+  color: #b22222;
+}
+
+.selected {
+  border-color: #66bb6a;
+  box-shadow: 0 0 10px rgba(102, 187, 106, 0.3);
+}
+
+.menu-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 0.5rem;
+}
+
+.view-more-btn {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.view-more-btn:hover {
+  background-color: #f2f2f2;
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.add-btn {
+  background-color: #66bb6a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.add-btn:hover {
+  background-color: #57a85a;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  gap: 8px;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.quantity-box button {
+  display: flex;
+  height: 20px;
+  width: 20px;
+  background-color: #66bb6a;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.quantity-box button:hover {
+  background-color: #57a85a;
+}
+
+.quantity-box span {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+@media (max-width: 560px) {
+  .menu-image {
+    height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .quantity-box {
+    padding: 2px 6px;
+    gap: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem 0 1rem 0;
+  }
+
+  .quantity-box button {
+    width: 24px;
+    height: 24px;
+    font-size: 0.9rem;
+  }
+
+  .quantity-box span {
+    font-size: 0.9rem;
+  }
+}
