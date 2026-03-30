@@ -24,9 +24,9 @@ const Menu = () => {
   const location = useLocation();
   const itemRefs = useRef({});
 
-  const [loading, setLoading] = useState(true); // Loading state
+  const [loading, setLoading] = useState(true);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const menuItemsRef = useRef(null); // Ref for scrolling
+  const menuItemsRef = useRef(null);
 
   const categoryFilter = location.state?.category || null;
 
@@ -36,10 +36,9 @@ const Menu = () => {
     selectedItem,
     quantities,
     isCategoryModalOpen,
-    status,
-    categoriesStatus,
   } = useSelector((state) => state.menu);
 
+  // Scroll to specific item
   useEffect(() => {
     if (location.state?.itemName) {
       const el = itemRefs.current[location.state.itemName];
@@ -55,6 +54,7 @@ const Menu = () => {
     }
   }, [location.state?.itemName]);
 
+  // Scroll to top button
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 300 && !showScrollTop) {
@@ -72,35 +72,63 @@ const Menu = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // ✅ FIXED: Safe localStorage + API fallback
   useEffect(() => {
     const cachedItems = localStorage.getItem("menuItems");
     const cachedCategories = localStorage.getItem("menuCategories");
 
-    if (cachedItems && cachedCategories) {
-      // Parse and dispatch directly to Redux store
-      dispatch({
-        type: "menu/fetchMenuItems/fulfilled",
-        payload: JSON.parse(cachedItems),
-      });
-      dispatch({
-        type: "menu/fetchCategories/fulfilled",
-        payload: JSON.parse(cachedCategories),
-      });
-      setLoading(false);
-    } else {
-      // Fetch from backend and store in localStorage
-      setLoading(true);
+    try {
+      if (
+        cachedItems &&
+        cachedCategories &&
+        cachedItems !== "undefined" &&
+        cachedCategories !== "undefined"
+      ) {
+        dispatch({
+          type: "menu/fetchMenuItems/fulfilled",
+          payload: JSON.parse(cachedItems),
+        });
+
+        dispatch({
+          type: "menu/fetchCategories/fulfilled",
+          payload: JSON.parse(cachedCategories),
+        });
+
+        setLoading(false);
+      } else {
+        throw new Error("Invalid cache");
+      }
+    } catch (error) {
+      console.error("Cache error:", error);
+
+      // Clear corrupted cache
+      localStorage.removeItem("menuItems");
+      localStorage.removeItem("menuCategories");
+
+      // Fetch fresh data
       dispatch(fetchMenuItems()).then((res) => {
-        localStorage.setItem("menuItems", JSON.stringify(res.payload));
+        if (res.payload) {
+          localStorage.setItem(
+            "menuItems",
+            JSON.stringify(res.payload)
+          );
+        }
       });
+
       dispatch(fetchCategories()).then((res) => {
-        localStorage.setItem("menuCategories", JSON.stringify(res.payload));
+        if (res.payload) {
+          localStorage.setItem(
+            "menuCategories",
+            JSON.stringify(res.payload)
+          );
+        }
       });
 
       const timer = setTimeout(() => setLoading(false), 700);
       return () => clearTimeout(timer);
     }
   }, [dispatch]);
+
   const getImageUrl = (path) => `http://localhost:5000/${path}`;
 
   const visibleCategories = categories.slice(0, 8);
@@ -184,7 +212,7 @@ const Menu = () => {
           </div>
         )}
 
-        {/* Menu Items Grid */}
+        {/* Menu Items */}
         <div ref={menuItemsRef} className="menu-grid">
           {filteredItems.map((item) => (
             <div
